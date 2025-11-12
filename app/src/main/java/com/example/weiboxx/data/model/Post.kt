@@ -11,10 +11,13 @@ data class Post(
     val timestamp: String,
     val source: String,
     val content: String,
+    val imageUrls: List<String> = emptyList(),
     val likes: Int,
     val comments: Int,
     val shares: Int,
     val isLiked: Boolean = false,
-    val createdAt: Long = System.currentTimeMillis()// 添加此字段用于排序
+    val createdAt: Long = System.currentTimeMillis(),// 添加此字段用于排序
+    val category: String = ""
+
 
 )

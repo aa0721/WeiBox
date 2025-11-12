@@ -1,21 +1,23 @@
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#1C1C1C">
 
+    <!-- 视频播放区域 -->
     <View
         android:id="@+id/videoPlayerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="#333333"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- 顶部栏 -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
@@ -47,9 +49,8 @@
                 android:layout_height="wrap_content"
                 android:textColor="@android:color/white"
                 android:textStyle="bold"
-                tools:text="主持人高杰"
                 android:textSize="18sp"
-                />
+                tools:text="主持人高杰" />
 
             <TextView
                 android:id="@+id/tvViewerCount"
@@ -65,11 +66,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="关注"
-            android:textSize="18sp"
-            />
+            android:textSize="18sp" />
 
     </LinearLayout>
 
+    <!-- 底部输入栏 -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
@@ -100,9 +101,9 @@
             android:text="发送"
             android:textSize="18sp"
             android:layout_marginStart="8dp"/>
-
     </LinearLayout>
 
+    <!-- 评论区 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvComments"
         android:layout_width="0dp"

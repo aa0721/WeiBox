@@ -7,19 +7,19 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.example.weiboxx.R
-import com.example.weiboxx.viewmodel.MainViewModel
+import com.example.weiboxx.ui.MainViewModel
 import kotlinx.coroutines.launch
 
 class PostListFragment : Fragment() {
 
-    private val viewModel: MainViewModel by activityViewModels()
+    private lateinit var viewModel: MainViewModel
     private lateinit var recyclerView: RecyclerView
     private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var adapter: PostAdapter
@@ -46,7 +46,7 @@ class PostListFragment : Fragment() {
         recyclerView = view.findViewById(R.id.recyclerView)
         swipeRefresh = view.findViewById(R.id.swipeRefresh)
 
-        adapter = PostAdapter { postId: String, action: String ->
+        adapter = PostAdapter { postId, action ->
             when (action) {
                 "like" -> viewModel.likePost(postId)
                 "share" -> viewModel.sharePost(postId)
@@ -84,7 +84,7 @@ class PostListFragment : Fragment() {
     }
 
     private fun initViewModel() {
-        // ViewModel 已通过 activityViewModels() 扩展函数初始化
+        viewModel = ViewModelProvider(requireActivity())[MainViewModel::class.java]
     }
 
     private fun observeViewModel() {
@@ -101,10 +101,10 @@ class PostListFragment : Fragment() {
             }
         }
 
-        // 观察Toast消息
+        // 添加：观察Toast消息
         viewModel.toastMessage.observe(viewLifecycleOwner) { message ->
-            if (!message.isNullOrEmpty()) {
-                Toast.makeText(requireContext(), message as CharSequence, Toast.LENGTH_SHORT).show()
+            if (message.isNotEmpty()) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
             }
         }
     }

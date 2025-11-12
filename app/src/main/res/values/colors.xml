@@ -1,28 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorAccent">#FF4081</color>
-    <color name="gray">#CCCCCC</color>
-    <color name="blue">#007AFF</color>
-    <color name="dark_gray">#333333</color>
-    <color name="light_gray">#999999</color>
-    <color name="line_gray">#E0E0E0</color>
-    <color name="gray_600">#757575</color>
+    <!-- 主题颜色 -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 自定义颜色 -->
+    <color name="gray">#FF808080</color>
+    <color name="light_gray">#FFF0F0F0</color>
+    <color name="dark_gray">#FF404040</color>
+
+    <!-- 标签颜色 -->
+    <color name="tab_selected">#FF1DA1F2</color>
+    <color name="tab_unselected">#FF666666</color>
     <color name="gray_500">#9E9E9E</color>
-    <color name="gray_200">#EEEEEE</color>
+    <color name="blue">#007AFF</color>
+    <!-- 微博主题色 -->
+    <color name="weibo_orange">#FFFF8200</color>
+    <color name="weibo_blue">#FF1890FF</color>
 
-    <color name="entertainment_orange">#FAB001</color>
-    <color name="hot_red">#FF6B6B</color>
-    <color name="like_color">#FF6B6B</color>
-    <color name="follow_text_color">#4A90E2</color>
+    <!-- 文本颜色 -->
+    <color name="text_primary">#FF333333</color>
+    <color name="text_secondary">#FF666666</color>
+    <color name="text_hint">#FF999999</color>
 
-
-    <color name="orange">#FF6600</color>
-    <color name="gray_666">#666666</color>
-    <color name="gray_999">#999999</color>
-    <color name="gray_333">#333333</color>
-    <color name="background_gray">#F5F5F5</color>
-    <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-    <color name="red">#FF3333</color>
-    <color name="transparent_black">#80000000</color>
+    <!-- 背景颜色 -->
+    <color name="background_gray">#FFF5F5F5</color>
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="divider_color">#FFE0E0E0</color>
+    <color name="hot_red">#FF3B30</color>
 </resources>

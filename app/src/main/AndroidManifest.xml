@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
@@ -12,31 +11,13 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_weibo"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_weibo"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme"
-        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.WeiBoxx"
+        android:networkSecurityConfig="@xml/network_security_config"
         tools:targetApi="31">
-
         <activity
-            android:name="com.example.weiboxx.ui.mine.CenterActivity"
-            android:exported="true" />
-        <activity
-            android:name=".ui.video.VideoActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.MainActivity"
-            android:exported="true" />
-        <activity
-            android:name=".ui.welcome.WelcomeActivity"
-            android:exported="true" />
-        <activity
-            android:name=".ui.login.PasswordLoginActivity"
-            android:exported="true"
-            />
-        <activity
-            android:name=".ui.login.SmsLoginActivity"
+            android:name=".ui.login.EmailcodeLogin.EmailCodeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -45,11 +26,26 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.login.CountryPickerActivity"
+            android:name=".ui.MainActivity"
+            android:exported="true">
+        </activity>
+
+        <activity
+            android:name=".ui.category.CategoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity
+            android:name=".ui.post.WritePostActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity
+            android:name=".ui.live.LiveStreamActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.profile.ProfileEditActivity"
-            android:exported="false" />
+            android:name=".ui.SignInActivity"
+            android:exported="true" />
+        <activity android:name=".ui.publish.WritePostActivity" />
     </application>
 
 </manifest>

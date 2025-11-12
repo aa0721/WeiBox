@@ -5,6 +5,7 @@
     android:orientation="vertical">
 
     <LinearLayout
+        android:id="@+id/top_toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -74,7 +75,7 @@
             android:layout_height="wrap_content"
             android:text="完善资料"
             android:textSize="14sp"
-            android:textColor="@color/orange"
+            android:textColor="@color/white"
             android:background="@drawable/shape_stroke_orange"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"

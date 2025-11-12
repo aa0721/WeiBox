@@ -38,6 +38,19 @@
             android:textColor="@android:color/white"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/tv_music_name"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:drawableLeft="@drawable/tiktok_douyin_icon"
+            android:drawablePadding="5dp"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:text="访客-创作的原声"
+            android:textColor="@android:color/white"
+            android:textSize="14sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -68,7 +81,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center|bottom"
-                android:background="@drawable/ic_circle_orange">
+                android:background="@drawable/ic_circle_red">
 
                 <ImageView
                     android:layout_width="12dp"
@@ -119,6 +132,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="38dp"
             android:layout_marginBottom="58dp"
-            android:background="@drawable/btn_more" />
+            android:background="@drawable/tiktok_music_play" />
     </LinearLayout>
 </FrameLayout>

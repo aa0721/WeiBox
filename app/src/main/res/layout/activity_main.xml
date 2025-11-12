@@ -2,24 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ui.MainActivity">
-    <!-- 首页专用顶部区域（推荐/关注 + 标签栏） -->
-    <LinearLayout
-        android:id="@+id/home_top_container"
+    <!-- 顶部工具栏 -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <!-- 顶部工具栏 -->
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/white"
-            android:elevation="4dp">
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        android:elevation="4dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -55,7 +49,8 @@
                         android:layout_height="6dp"
                         android:background="@drawable/indicator_chosen"
                         android:layout_gravity="bottom|center_horizontal"
-                        android:layout_marginBottom="8dp" />
+                        android:layout_marginBottom="8dp"
+                        android:visibility="invisible" />
 
                     <!-- TextView 后写，盖在上面 -->
                     <TextView
@@ -79,10 +74,10 @@
                         android:id="@+id/indicator_follow"
                         android:layout_width="40dp"
                         android:layout_height="6dp"
-                        android:background="@drawable/indicator_chosen"
+                        android:background="#FFA500"
                         android:layout_gravity="bottom|center_horizontal"
                         android:layout_marginBottom="8dp"
-                        android:visibility="visible" />
+                        android:visibility="invisible" />
 
                     <TextView
                         android:id="@+id/tv_follow"
@@ -111,118 +106,95 @@
 
         </LinearLayout>
 
-        </androidx.appcompat.widget.Toolbar>
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/tags_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/white">
-    <!-- 标签栏 -->
-        <HorizontalScrollView
-            android:id="@+id/scroll_tags"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:scrollbars="none"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/bt_more"
-            app:layout_constraintTop_toTopOf="parent">
+    </androidx.appcompat.widget.Toolbar>
+    <!-- 标签栏移入 RecommendFragment -->
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="16dp">
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@android:color/darker_gray" />
 
-            <TextView
-                android:id="@+id/tv_hot"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="热门"
-                android:textSize="16sp"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:layout_marginEnd="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="同城"
-                android:textSize="16sp"
-                android:textColor="@android:color/darker_gray"
-                android:layout_marginEnd="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="实时"
-                android:textSize="16sp"
-                android:textColor="@android:color/darker_gray"
-                android:layout_marginEnd="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="榜单"
-                android:textSize="16sp"
-                android:textColor="@android:color/darker_gray"
-                android:layout_marginEnd="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="视频"
-                android:textSize="16sp"
-                android:textColor="@android:color/darker_gray"
-                android:layout_marginEnd="24dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="游戏"
-                android:textSize="16sp"
-                android:textColor="@android:color/darker_gray" />
-
-        </LinearLayout>
-
-    </HorizontalScrollView>
-        <ImageButton
-            android:id="@+id/bt_more"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/ic_more"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:scaleType="centerInside"
-            android:contentDescription="发布"
-            android:layout_marginEnd="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@android:color/darker_gray" />
-    </LinearLayout>
-
-    <!-- 主内容区域 - 用于显示不同的Fragment -->
+    <!-- 主容器：包含首页 ViewPager 与发现页容器，二选一显示 -->
     <FrameLayout
-        android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-        
-        <!-- ViewPager2 只用于首页的推荐和关注切换 -->
+
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPager"
             android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/fragment_container"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:visibility="visible" />
+            android:visibility="gone" />
+
     </FrameLayout>
 
-    <!-- 引入底部导航栏布局 -->
-    <include
-        layout="@layout/layout_bottom_navigation"
+    <!-- 底部导航栏 -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="@android:color/white"
+        android:elevation="4dp">
+
+        <!-- 首页图标 - 默认选中状态 -->
+        <ImageView
+            android:id="@+id/iv_nav_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/ic_home"
+            android:scaleType="center"
+            android:background="?selectableItemBackground"
+            android:tag="selected"
+            app:tint="@android:color/black" />
+
+        <ImageView
+            android:id="@+id/iv_nav_play"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/ic_video"
+            android:scaleType="center"
+            android:background="?selectableItemBackground"
+            android:tag="unselected"
+            app:tint="@android:color/darker_gray" />
+
+        <ImageView
+            android:id="@+id/iv_nav_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/ic_find"
+            android:scaleType="center"
+            android:background="?selectableItemBackground"
+            android:tag="unselected"
+            app:tint="@android:color/darker_gray" />
+
+        <ImageView
+            android:id="@+id/iv_nav_mail"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/ic_message"
+            android:scaleType="center"
+            android:background="?selectableItemBackground"
+            android:tag="unselected"
+            app:tint="@android:color/darker_gray" />
+
+        <ImageView
+            android:id="@+id/iv_nav_person"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/ic_mine"
+            android:scaleType="center"
+            android:background="?selectableItemBackground"
+            android:tag="unselected"
+            app:tint="@android:color/darker_gray" />
+    </LinearLayout>
 </LinearLayout>
